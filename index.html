@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinguaVerse — All Language Learning</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast"></div>
+<header class="top">
+  <button class="brand" onclick="show('home')"><span>🌐</span> LinguaVerse</button>
+  <nav>
+    <button onclick="show('learn')">Learn</button>
+    <button onclick="show('practice')">Practice</button>
+    <button onclick="show('progress')">Progress</button>
+    <button onclick="show('languages')">Languages</button>
+  </nav>
+  <button id="themeBtn" class="icon" onclick="toggleTheme()">☾</button>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div><div class="eyebrow">110+ LANGUAGES • ONE LEARNING SPACE</div>
+    <h1>Learn languages.<br><span>Build real skills.</span></h1>
+    <p>Lessons, flashcards, quizzes, pronunciation practice and progress tracking in one responsive app.</p>
+    <div class="actions"><button class="primary" onclick="show('learn')">Start learning →</button><button class="ghost" onclick="show('languages')">Explore languages</button></div></div>
+    <div class="orb">🌍<small>Learn<br>Everywhere</small></div>
+  </div>
+  <div class="stats"><div><b>110+</b><span>languages</span></div><div><b>A1–C1</b><span>course-ready levels</span></div><div><b>∞</b><span>practice sessions</span></div><div><b>100%</b><span>responsive UI</span></div></div>
+</section>
+
+<section id="learn" class="page">
+  <div class="sectionHead"><div><div class="eyebrow">YOUR COURSE</div><h2>Choose a language</h2></div>
+  <input id="langSearch" class="search" placeholder="Search languages…" oninput="renderLanguages('learnList',this.value)"></div>
+  <div id="learnList" class="langGrid"></div>
+</section>
+
+<section id="languages" class="page">
+  <div class="sectionHead"><div><div class="eyebrow">LANGUAGE LIBRARY</div><h2>Explore 110+ languages</h2></div>
+  <input class="search" placeholder="Search…" oninput="renderLanguages('allLangList',this.value)"></div>
+  <div id="allLangList" class="langGrid"></div>
+</section>
+
+<section id="course" class="page">
+  <div class="courseTop"><button class="back" onclick="show('learn')">← Languages</button><div><div class="eyebrow" id="courseCode"></div><h2 id="courseTitle"></h2></div></div>
+  <div id="lessonGrid" class="lessonGrid"></div>
+</section>
+
+<section id="lesson" class="page">
+  <div class="lessonBar"><button class="back" onclick="openCourse()">← Course</button><span id="lessonProgress"></span></div>
+  <div class="lessonCard"><div class="eyebrow" id="lessonLevel"></div><h2 id="lessonTitle"></h2><div id="cards"></div>
+  <div class="lessonControls"><button class="ghost" onclick="prevCard()">Previous</button><button class="primary" onclick="nextCard()">Next</button></div></div>
+</section>
+
+<section id="practice" class="page">
+  <div class="sectionHead"><div><div class="eyebrow">ACTIVE RECALL</div><h2>Practice lab</h2></div></div>
+  <div class="practiceGrid">
+    <div class="toolCard"><div class="toolIcon">🃏</div><h3>Flashcards</h3><p>Review course vocabulary with instant reveal and speech.</p><button class="primary" onclick="startQuiz(true)">Start flashcards</button></div>
+    <div class="toolCard"><div class="toolIcon">🧠</div><h3>Quick quiz</h3><p>Test your memory with multiple-choice questions.</p><button class="primary" onclick="startQuiz(false)">Start quiz</button></div>
+    <div class="toolCard"><div class="toolIcon">🔊</div><h3>Pronunciation</h3><p>Use your device's speech engine to hear words and phrases.</p><button class="primary" onclick="speakCurrent()">Play current phrase</button></div>
+  </div>
+  <div id="quizArea"></div>
+</section>
+
+<section id="progress" class="page">
+  <div class="sectionHead"><div><div class="eyebrow">YOUR JOURNEY</div><h2>Progress dashboard</h2></div></div>
+  <div id="progressBox" class="progressBox"></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body></html>

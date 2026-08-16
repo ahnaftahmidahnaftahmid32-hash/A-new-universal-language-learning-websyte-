@@ -1,0 +1,14 @@
+LINGUAVERSE FREE DEPLOYMENT CHECKLIST
+
+[ ] Create free Cloudflare account
+[ ] Create/choose the LinguaVerse Pages project
+[ ] Upload/connect this project
+[ ] Build command: empty
+[ ] Output directory: public
+[ ] Deploy
+[ ] Open the generated *.pages.dev address
+[ ] Test /api/languages
+[ ] Test English/Bengali/Arabic/Hindi/Urdu course pages
+[ ] Optional: add TRANSLATE_API_URL
+[ ] Optional: add encrypted TRANSLATE_API_KEY
+[ ] Never put API keys in public/app.js
